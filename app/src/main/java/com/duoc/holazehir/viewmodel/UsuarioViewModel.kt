@@ -3,6 +3,7 @@ package com.duoc.holazehir.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.duoc.holazehir.R
 import com.duoc.holazehir.data.UserData
 import com.duoc.holazehir.data.UserDataStore
 import com.duoc.holazehir.model.UsuarioErrores
@@ -67,9 +68,9 @@ class UsuarioViewModel(application: Application) : AndroidViewModel(application)
     fun validarFormulario(): Boolean {
         val (nombre, correo, clave, aceptaTerminos) = estado.value
         val errores = UsuarioErrores(
-            nombre = if (nombre.isBlank()) "Campo obligatorio" else null,
-            correo = if (!correo.contains("@")) "Correo inválido" else null,
-            clave = if (clave.length < 5) "Debe tener al menos 5 caracteres" else null,
+            nombre = if (nombre.isBlank()) R.string.error_campo_obligatorio else null,
+            correo = if (!correo.contains("@")) R.string.error_correo_invalido else null,
+            clave = if (clave.length < 5) R.string.error_clave_corta else null,
         )
 
         val hayErrores = listOfNotNull(

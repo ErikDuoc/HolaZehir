@@ -60,12 +60,16 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.1.0")
     implementation("androidx.compose.material:material-icons-extended:1.6.7")
 
+    // AppCompat: cambio de idioma de la app (per-app language)
+    implementation(libs.androidx.appcompat)
+
     // Retrofit (API de traducción para el botón de ayuda)
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
 
     // Pruebas Unitarias y UI
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

@@ -21,6 +21,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
@@ -30,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.duoc.holazehir.R
 import com.duoc.holazehir.model.UsuarioUiState
 import com.duoc.holazehir.navigation.Screen
 import com.duoc.holazehir.ui.theme.MiAppTheme
@@ -77,7 +79,7 @@ fun RegistroScreenContent(
     ) {
         Spacer(modifier = Modifier.height(20.dp))
         Text(
-            text = "¡Suscríbete!",
+            text = stringResource(R.string.registro_titulo),
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
             fontSize = 20.sp,
@@ -87,11 +89,11 @@ fun RegistroScreenContent(
         OutlinedTextField(
             value = estado.nombre,
             onValueChange = onNombreChange,
-            label = { Text("Nombre") },
+            label = { Text(stringResource(R.string.registro_nombre)) },
             isError = estado.errores.nombre != null,
             supportingText = {
                 estado.errores.nombre?.let {
-                    Text(text = it, color = MaterialTheme.colorScheme.error)
+                    Text(text = stringResource(it), color = MaterialTheme.colorScheme.error)
                 }
             },
             modifier = Modifier.fillMaxWidth()
@@ -101,11 +103,11 @@ fun RegistroScreenContent(
         OutlinedTextField(
             value = estado.correo,
             onValueChange = onCorreoChange,
-            label = { Text("Correo electrónico") },
+            label = { Text(stringResource(R.string.registro_correo)) },
             isError = estado.errores.correo != null,
             supportingText = {
                 estado.errores.correo?.let {
-                    Text(text = it, color = MaterialTheme.colorScheme.error)
+                    Text(text = stringResource(it), color = MaterialTheme.colorScheme.error)
                 }
             },
             modifier = Modifier.fillMaxWidth()
@@ -115,12 +117,12 @@ fun RegistroScreenContent(
         OutlinedTextField(
             value = estado.clave,
             onValueChange = onClaveChange,
-            label = { Text("Contraseña") },
+            label = { Text(stringResource(R.string.registro_clave)) },
             visualTransformation = PasswordVisualTransformation(),
             isError = estado.errores.clave != null,
             supportingText = {
                 estado.errores.clave?.let {
-                    Text(text = it, color = MaterialTheme.colorScheme.error)
+                    Text(text = stringResource(it), color = MaterialTheme.colorScheme.error)
                 }
             },
             modifier = Modifier.fillMaxWidth()
@@ -135,7 +137,7 @@ fun RegistroScreenContent(
                 onCheckedChange = onAceptarTerminosChange
             )
             Spacer(Modifier.width(8.dp))
-            Text("Acepto los términos y condiciones")
+            Text(stringResource(R.string.registro_terminos))
         }
 
         // Botón enviar
@@ -146,7 +148,7 @@ fun RegistroScreenContent(
             contentPadding = PaddingValues(vertical = 20.dp)
         ) {
             Text(
-                text = "Crear cuenta",
+                text = stringResource(R.string.registro_crear_cuenta),
                 style = MaterialTheme.typography.labelLarge,
                 fontSize = 18.sp
             )

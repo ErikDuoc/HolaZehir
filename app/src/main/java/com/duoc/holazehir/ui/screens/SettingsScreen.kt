@@ -6,8 +6,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.duoc.holazehir.R
 import com.duoc.holazehir.navigation.Screen
 import com.duoc.holazehir.viewmodel.MainViewModel
 
@@ -23,17 +25,17 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = "Pantalla de Configuración (Settings)")
+        Text(text = stringResource(R.string.settings_titulo))
         Spacer(modifier = Modifier.height(height = 24.dp))
 
         Button(onClick = { viewModel.navigateTo(Screen.Home) }) {
-            Text(text = "Volver al Inicio")
+            Text(text = stringResource(R.string.settings_volver_inicio))
         }
 
         Spacer(modifier = Modifier.height(height = 16.dp))
 
         Button(onClick = { viewModel.navigateTo(Screen.Profile) }) {
-            Text(text = "Ir a Perfil")
+            Text(text = stringResource(R.string.settings_ir_perfil))
         }
     }
 }
