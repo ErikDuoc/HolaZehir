@@ -16,8 +16,15 @@ val actividadesTutorial = listOf(
     Actividad(objeto = "Libro", respuesta = "kitap", imagenRes = R.drawable.libro)
 )
 
+val actividadesAnimales = listOf(
+    Actividad(objeto = "Perro", respuesta = "köpek", imagenRes = R.drawable.perro),
+    Actividad(objeto = "Gato", respuesta = "kedi", imagenRes = R.drawable.gato),
+    Actividad(objeto = "Elefante", respuesta = "fil", imagenRes = R.drawable.elefante)
+)
+
 // Modelo principal que representa el estado del tutorial
 data class TutorialUiState(
+    val titulo: String = "Nivel 1: Objetos en Turco",
     val actividades: List<Actividad> = actividadesTutorial,
     val indiceActual: Int = 0,
     val palabra: String = "",

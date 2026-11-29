@@ -16,6 +16,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.duoc.holazehir.model.actividadesAnimales
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -37,6 +40,18 @@ fun AppNavigation() {
         val viewModel: MainViewModel = viewModel()
         val usuarioViewModel: UsuarioViewModel = viewModel()
         val tutorialViewModel: TutorialViewModel = viewModel()
+        // Cada nivel tiene su propio ViewModel (key distinta) para no mezclar el progreso
+        val tutorialAnimalesViewModel: TutorialViewModel = viewModel(
+            key = "tutorial_animales",
+            factory = viewModelFactory {
+                initializer {
+                    TutorialViewModel(
+                        titulo = "Nivel 2: Animales en Turco",
+                        actividades = actividadesAnimales
+                    )
+                }
+            }
+        )
         val navController = rememberNavController()
 
         val isLoading by usuarioViewModel.isLoading.collectAsState()
@@ -130,6 +145,13 @@ fun AppNavigation() {
                             navController = navController,
                             viewModel = viewModel,
                             tutorialViewModel = tutorialViewModel
+                        )
+                    }
+                    composable(route = Screen.TutorialAnimales.route) {
+                        TutorialScreen(
+                            navController = navController,
+                            viewModel = viewModel,
+                            tutorialViewModel = tutorialAnimalesViewModel
                         )
                     }
                 }

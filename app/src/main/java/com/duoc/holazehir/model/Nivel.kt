@@ -13,6 +13,6 @@ data class Nivel(
 
 val nivelesHome: List<Nivel> get() = listOf(
     Nivel(titulo = "Nivel 1: Objetos", imagenRes = R.drawable.lesson1, destino = Screen.Tutorial),
-    Nivel(titulo = "Nivel 2: Animales", imagenRes = R.drawable.lesson2, destino = null),
+    Nivel(titulo = "Nivel 2: Animales", imagenRes = R.drawable.lesson2, destino = Screen.TutorialAnimales),
     Nivel(titulo = "Nivel 3: Comidas (próximante)", imagenRes = R.drawable.lesson3, destino = null)
 )

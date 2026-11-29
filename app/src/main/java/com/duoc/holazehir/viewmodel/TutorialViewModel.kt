@@ -1,14 +1,20 @@
 package com.duoc.holazehir.viewmodel
 
 import androidx.lifecycle.ViewModel
+import com.duoc.holazehir.model.Actividad
 import com.duoc.holazehir.model.TutorialUiState
+import com.duoc.holazehir.model.actividadesTutorial
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 
-class TutorialViewModel : ViewModel() {
+// Un mismo ViewModel sirve para cualquier nivel: recibe el título y sus actividades
+class TutorialViewModel(
+    private val titulo: String = "Nivel 1: Objetos en Turco",
+    private val actividades: List<Actividad> = actividadesTutorial
+) : ViewModel() {
 
-    private val _estado = MutableStateFlow(TutorialUiState())
+    private val _estado = MutableStateFlow(estadoInicial())
     val estado: StateFlow<TutorialUiState> = _estado
 
     fun onPalabraChange(valor: String) {
@@ -26,11 +32,11 @@ class TutorialViewModel : ViewModel() {
         val palabraIngresada = estadoActual.palabra.trim()
         val respuesta = estadoActual.actividadActual.respuesta
 
-        if (palabraIngresada.equals(respuesta, ignoreCase = true)) {
+        if (normalizar(palabraIngresada) == normalizar(respuesta)) {
             _estado.update {
                 it.copy(
                     mensajeFeedback = if (it.esUltimaActividad) {
-                        "¡Completaste el nivel 1!"
+                        "¡Completaste este nivel!"
                     } else {
                         "¡Muy bien, sigue así!"
                     },
@@ -60,6 +66,24 @@ class TutorialViewModel : ViewModel() {
     }
 
     fun reiniciar() {
-        _estado.value = TutorialUiState()
+        _estado.value = estadoInicial()
+    }
+
+    private fun estadoInicial() = TutorialUiState(titulo = titulo, actividades = actividades)
+
+    // Ignora mayúsculas y letras turcas, para aceptar p. ej. "kopek" como "köpek"
+    private fun normalizar(texto: String): String =
+        texto
+            .replace('İ', 'i')
+            .replace('I', 'i')
+            .lowercase()
+            .map { letrasTurcas[it] ?: it }
+            .joinToString("")
+
+    private companion object {
+        val letrasTurcas = mapOf(
+            'ö' to 'o', 'ü' to 'u', 'ş' to 's',
+            'ç' to 'c', 'ğ' to 'g', 'ı' to 'i'
+        )
     }
 }

@@ -75,7 +75,7 @@ fun TutorialScreenContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Nivel 1: Objetos en Turco") },
+                title = { Text(estado.titulo) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(

@@ -11,4 +11,5 @@ sealed class Screen(val route: String, val name: String? = null) {
     data object Registro : Screen(route = "registro", name = "Registro")
 
     data object Tutorial : Screen(route = "tutorial_page", name = "Tutorial")
+    data object TutorialAnimales : Screen(route = "tutorial_animales_page", name = "Tutorial Animales")
 }

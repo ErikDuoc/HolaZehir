@@ -86,7 +86,7 @@ fun HomeScreenContent(
             HorizontalPager(
                 state = pagerState,
                 // Lo que se asoma de la vecina = contentPadding - pageSpacing
-                contentPadding = PaddingValues(horizontal = 24.dp),
+                contentPadding = PaddingValues(horizontal = 40.dp),
                 pageSpacing = 4.dp,
                 modifier = Modifier.fillMaxWidth()
             ) { pagina ->
