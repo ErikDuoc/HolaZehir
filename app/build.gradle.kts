@@ -60,6 +60,10 @@ dependencies {
     implementation("androidx.datastore:datastore-preferences:1.1.0")
     implementation("androidx.compose.material:material-icons-extended:1.6.7")
 
+    // Retrofit (API de traducción para el botón de ayuda)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
+
     // Pruebas Unitarias y UI
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))

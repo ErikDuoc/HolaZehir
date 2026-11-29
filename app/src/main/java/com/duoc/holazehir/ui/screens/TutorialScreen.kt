@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.text.style.TextAlign
 import androidx.navigation.NavHostController
@@ -43,6 +44,7 @@ fun TutorialScreen(
         onComprobar = { tutorialViewModel.comprobar() },
         onSiguiente = { tutorialViewModel.siguiente() },
         onReiniciar = { tutorialViewModel.reiniciar() },
+        onAyuda = { tutorialViewModel.pedirAyuda() },
         onBackClick = { viewModel.navigateBack() }
     )
 }
@@ -55,6 +57,7 @@ fun TutorialScreenContent(
     onComprobar: () -> Unit,
     onSiguiente: () -> Unit,
     onReiniciar: () -> Unit,
+    onAyuda: () -> Unit,
     onBackClick: () -> Unit
 ) {
     val context = LocalContext.current
@@ -89,6 +92,35 @@ fun TutorialScreenContent(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 )
+            )
+        },
+        // Botón de ayuda abajo a la derecha (posición por defecto del FAB)
+        floatingActionButton = {
+            val habilitado = estado.puedePedirAyuda
+            ExtendedFloatingActionButton(
+                onClick = { if (habilitado) onAyuda() },
+                icon = {
+                    if (estado.cargandoAyuda) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.dp,
+                            color = LocalContentColor.current
+                        )
+                    } else {
+                        Icon(Icons.Filled.Lightbulb, contentDescription = null)
+                    }
+                },
+                text = { Text("Ayuda (${estado.comodines})") },
+                containerColor = if (habilitado || estado.cargandoAyuda) {
+                    Color(0xFFFFC107)
+                } else {
+                    MaterialTheme.colorScheme.surfaceVariant
+                },
+                contentColor = if (habilitado || estado.cargandoAyuda) {
+                    Color.Black
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                }
             )
         }
     ) { innerPadding ->
@@ -178,7 +210,32 @@ fun TutorialScreenContent(
                     fontWeight = FontWeight.SemiBold
                 )
             }
-            Spacer(modifier = Modifier.height(height = 30.dp))
+
+            // Pista obtenida desde la API de traducción
+            estado.pista?.let { pista ->
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF8E1)),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier.padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Icon(Icons.Filled.Lightbulb, contentDescription = null, tint = Color(0xFFF9A825))
+                        Text(
+                            text = "Pista: '${actividad.objeto}' en turco es \"$pista\"",
+                            color = Color(0xFF5D4037)
+                        )
+                    }
+                }
+            }
+            estado.errorAyuda?.let { error ->
+                Text(text = error, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
+            }
+
+            // Espacio para que el botón de ayuda no tape el contenido
+            Spacer(modifier = Modifier.height(height = 72.dp))
         }
     }
 }
@@ -193,6 +250,7 @@ fun TutorialScreenPreview() {
             onComprobar = {},
             onSiguiente = {},
             onReiniciar = {},
+            onAyuda = {},
             onBackClick = {}
         )
     }
