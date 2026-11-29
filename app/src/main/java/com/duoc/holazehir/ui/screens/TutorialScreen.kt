@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -22,8 +23,11 @@ import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.text.style.TextAlign
 import androidx.navigation.NavHostController
+import com.duoc.holazehir.R
 import com.duoc.holazehir.model.TutorialUiState
 import com.duoc.holazehir.ui.theme.MiAppTheme
+import com.duoc.holazehir.utils.Idioma
+import com.duoc.holazehir.utils.IdiomaApp
 import com.duoc.holazehir.utils.VibrationUtils
 import com.duoc.holazehir.viewmodel.MainViewModel
 import com.duoc.holazehir.viewmodel.TutorialViewModel
@@ -40,6 +44,7 @@ fun TutorialScreen(
 
     TutorialScreenContent(
         estado = estado,
+        idioma = IdiomaApp.efectivo(),
         onPalabraChange = { tutorialViewModel.onPalabraChange(it) },
         onComprobar = { tutorialViewModel.comprobar() },
         onSiguiente = { tutorialViewModel.siguiente() },
@@ -53,6 +58,7 @@ fun TutorialScreen(
 @Composable
 fun TutorialScreenContent(
     estado: TutorialUiState,
+    idioma: Idioma,
     onPalabraChange: (String) -> Unit,
     onComprobar: () -> Unit,
     onSiguiente: () -> Unit,
@@ -62,6 +68,8 @@ fun TutorialScreenContent(
 ) {
     val context = LocalContext.current
     val actividad = estado.actividadActual
+    // En español se muestra "Auto" (y se responde en turco); en turco, "Araba" (y se responde en español)
+    val palabraMostrada = actividad.palabraMostrada(idioma)
 
 
     // Efecto para la vibración háptica
@@ -78,12 +86,12 @@ fun TutorialScreenContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(estado.titulo) },
+                title = { Text(stringResource(estado.titulo)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Volver"
+                            contentDescription = stringResource(R.string.volver)
                         )
                     }
                 },
@@ -110,7 +118,7 @@ fun TutorialScreenContent(
                         Icon(Icons.Filled.Lightbulb, contentDescription = null)
                     }
                 },
-                text = { Text("Ayuda (${estado.comodines})") },
+                text = { Text(stringResource(R.string.tutorial_ayuda, estado.comodines)) },
                 containerColor = if (habilitado || estado.cargandoAyuda) {
                     Color(0xFFFFC107)
                 } else {
@@ -134,7 +142,7 @@ fun TutorialScreenContent(
         ) {
 
             Text(
-                text = "Actividad ${estado.indiceActual + 1} de ${estado.actividades.size}",
+                text = stringResource(R.string.tutorial_progreso, estado.indiceActual + 1, estado.actividades.size),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -144,7 +152,7 @@ fun TutorialScreenContent(
             )
 
             Text(
-                text = "¿Cómo se escribe '${actividad.objeto}' en turco?",
+                text = stringResource(R.string.tutorial_pregunta, palabraMostrada),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
@@ -153,7 +161,7 @@ fun TutorialScreenContent(
             // Imagen del objeto
             Image(
                 painter = painterResource(id = actividad.imagenRes),
-                contentDescription = "Imagen de: ${actividad.objeto}",
+                contentDescription = stringResource(R.string.tutorial_imagen, palabraMostrada),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(180.dp),
@@ -164,7 +172,7 @@ fun TutorialScreenContent(
             OutlinedTextField(
                 value = estado.palabra,
                 onValueChange = onPalabraChange,
-                label = { Text("Escribe la palabra") },
+                label = { Text(stringResource(R.string.tutorial_escribe)) },
                 singleLine = true,
                 enabled = estado.esCorrecto != true,
                 modifier = Modifier.fillMaxWidth()
@@ -172,9 +180,9 @@ fun TutorialScreenContent(
 
 
             val (textoBoton, accionBoton) = when {
-                estado.completado -> "Reiniciar" to onReiniciar
-                estado.esCorrecto == true -> "Siguiente" to onSiguiente
-                else -> "Comprobar" to onComprobar
+                estado.completado -> stringResource(R.string.tutorial_reiniciar) to onReiniciar
+                estado.esCorrecto == true -> stringResource(R.string.tutorial_siguiente) to onSiguiente
+                else -> stringResource(R.string.tutorial_comprobar) to onComprobar
             }
             // Verde en "Siguiente" (avanza), azul en "Reiniciar" (vuelve al inicio)
             val coloresBoton = when {
@@ -204,7 +212,7 @@ fun TutorialScreenContent(
                     if (estado.esCorrecto == true) Color(0xFF2E7D32) else Color(0xFFC62828)
 
                 Text(
-                    text = mensaje,
+                    text = stringResource(mensaje),
                     color = colorTexto,
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold
@@ -224,14 +232,14 @@ fun TutorialScreenContent(
                     ) {
                         Icon(Icons.Filled.Lightbulb, contentDescription = null, tint = Color(0xFFF9A825))
                         Text(
-                            text = "Pista: '${actividad.objeto}' en turco es \"$pista\"",
+                            text = stringResource(R.string.tutorial_pista, palabraMostrada, pista),
                             color = Color(0xFF5D4037)
                         )
                     }
                 }
             }
             estado.errorAyuda?.let { error ->
-                Text(text = error, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
+                Text(text = stringResource(error), color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
             }
 
             // Espacio para que el botón de ayuda no tape el contenido
@@ -246,6 +254,7 @@ fun TutorialScreenPreview() {
     MiAppTheme {
         TutorialScreenContent(
             estado = TutorialUiState(palabra = "araba"),
+            idioma = Idioma.ES,
             onPalabraChange = {},
             onComprobar = {},
             onSiguiente = {},

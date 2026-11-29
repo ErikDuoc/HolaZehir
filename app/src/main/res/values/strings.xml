@@ -1,3 +1,66 @@
 <resources>
-    <string name="app_name">HolaZehir</string>
+    <string name="app_name">HolaSehir</string>
+
+    <!-- Comunes -->
+    <string name="volver">Volver</string>
+
+    <!-- Navegación -->
+    <string name="nav_inicio">Inicio</string>
+    <string name="nav_perfil">Perfil</string>
+    <string name="nav_configuracion">Configuración</string>
+
+    <!-- Landing (bienvenida y selector son bilingües a propósito: aún no hay idioma elegido) -->
+    <string name="landing_logo">Logo de HolaSehir</string>
+    <string name="landing_bienvenida" translatable="false">¡Bienvenido | Hoş geldin!</string>
+    <string name="landing_elige_idioma" translatable="false">Elige tu idioma | Dilini seç</string>
+    <string name="landing_registrarse">Regístrate</string>
+
+    <!-- Registro -->
+    <string name="registro_titulo">¡Suscríbete!</string>
+    <string name="registro_nombre">Nombre</string>
+    <string name="registro_correo">Correo electrónico</string>
+    <string name="registro_clave">Contraseña</string>
+    <string name="registro_terminos">Acepto los términos y condiciones</string>
+    <string name="registro_crear_cuenta">Crear cuenta</string>
+    <string name="error_campo_obligatorio">Campo obligatorio</string>
+    <string name="error_correo_invalido">Correo inválido</string>
+    <string name="error_clave_corta">Debe tener al menos 5 caracteres</string>
+
+    <!-- Home -->
+    <string name="home_iniciar">Iniciar</string>
+    <string name="home_proximamente">Próximamente</string>
+    <string name="nivel1_home">Nivel 1: Objetos</string>
+    <string name="nivel2_home">Nivel 2: Animales</string>
+    <string name="nivel3_home">Nivel 3: Comidas (próximamente)</string>
+
+    <!-- Tutorial -->
+    <string name="nivel1_tutorial">Nivel 1: Objetos en Turco</string>
+    <string name="nivel2_tutorial">Nivel 2: Animales en Turco</string>
+    <string name="tutorial_progreso">Actividad %1$d de %2$d</string>
+    <string name="tutorial_pregunta">¿Cómo se escribe \'%1$s\' en turco?</string>
+    <string name="tutorial_imagen">Imagen de: %1$s</string>
+    <string name="tutorial_escribe">Escribe la palabra</string>
+    <string name="tutorial_comprobar">Comprobar</string>
+    <string name="tutorial_siguiente">Siguiente</string>
+    <string name="tutorial_reiniciar">Reiniciar</string>
+    <string name="tutorial_correcto">¡Muy bien, sigue así!</string>
+    <string name="tutorial_completado">¡Completaste este nivel!</string>
+    <string name="tutorial_incorrecto">Sigue intentando, ¡tú puedes!</string>
+    <string name="tutorial_ayuda">Ayuda (%1$d)</string>
+    <string name="tutorial_pista">Pista: \'%1$s\' en turco es \"%2$s\"</string>
+    <string name="tutorial_error_ayuda">No se pudo obtener la ayuda. Revisa tu conexión e inténtalo de nuevo.</string>
+
+    <!-- Perfil -->
+    <string name="perfil_titulo">Mi Perfil</string>
+    <string name="perfil_nombre">Nombre:</string>
+    <string name="perfil_correo">Correo electrónico:</string>
+    <string name="perfil_no_registrado">No registrado</string>
+    <string name="perfil_cerrar_sesion">Cerrar sesión</string>
+    <string name="perfil_sin_datos">No hay datos de usuario guardados, por favor regístrese.</string>
+    <string name="perfil_ir_registro">Ir a Registro</string>
+
+    <!-- Configuración -->
+    <string name="settings_titulo">Pantalla de Configuración (Settings)</string>
+    <string name="settings_volver_inicio">Volver al Inicio</string>
+    <string name="settings_ir_perfil">Ir a Perfil</string>
 </resources>

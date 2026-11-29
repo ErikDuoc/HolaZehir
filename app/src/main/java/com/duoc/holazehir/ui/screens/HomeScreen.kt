@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import com.duoc.holazehir.R
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -76,7 +77,7 @@ fun HomeScreenContent(
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = nivelActual.titulo,
+                text = stringResource(nivelActual.titulo),
                 color = Color.White,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
@@ -98,7 +99,7 @@ fun HomeScreenContent(
 
                 Image(
                     painter = painterResource(id = nivel.imagenRes),
-                    contentDescription = nivel.titulo,
+                    contentDescription = stringResource(nivel.titulo),
                     contentScale = ContentScale.Fit,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -154,7 +155,7 @@ fun HomeScreenContent(
                 contentPadding = PaddingValues(vertical = 20.dp, horizontal = 120.dp)
             ) {
                 Text(
-                    text = if (nivelActual.destino != null) "Iniciar" else "Próximamente",
+                    text = stringResource(if (nivelActual.destino != null) R.string.home_iniciar else R.string.home_proximamente),
                     color = MaterialTheme.colorScheme.primary,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold

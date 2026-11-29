@@ -9,15 +9,15 @@ import org.junit.Test
 class TutorialUiStateTest {
 
     private val actividadesPrueba = listOf(
-        Actividad(objeto = "Auto", respuesta = "araba", imagenRes = R.drawable.auto, consultaAyuda = "el auto"),
-        Actividad(objeto = "Casa", respuesta = "ev", imagenRes = R.drawable.casa)
+        Actividad(palabraEs = "Auto", palabraTr = "araba", imagenRes = R.drawable.auto, consultaEs = "el auto"),
+        Actividad(palabraEs = "Casa", palabraTr = "ev", imagenRes = R.drawable.casa)
     )
 
     @Test
     fun testEstadoInicialPorDefecto() {
         val estado = TutorialUiState()
 
-        assertEquals("Nivel 1: Objetos en Turco", estado.titulo)
+        assertEquals(R.string.nivel1_tutorial, estado.titulo)
         assertEquals(3, estado.actividades.size)
         assertEquals(0, estado.indiceActual)
         assertEquals("", estado.palabra)
@@ -32,10 +32,10 @@ class TutorialUiStateTest {
     @Test
     fun testActividadActualRetornaActividadCorrectaSegunIndice() {
         val estado1 = TutorialUiState(actividades = actividadesPrueba, indiceActual = 0)
-        assertEquals("Auto", estado1.actividadActual.objeto)
+        assertEquals("Auto", estado1.actividadActual.palabraEs)
 
         val estado2 = TutorialUiState(actividades = actividadesPrueba, indiceActual = 1)
-        assertEquals("Casa", estado2.actividadActual.objeto)
+        assertEquals("Casa", estado2.actividadActual.palabraEs)
     }
 
     @Test

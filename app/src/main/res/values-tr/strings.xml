@@ -1,0 +1,62 @@
+<resources>
+    <!-- Comunes -->
+    <string name="volver">Geri</string>
+
+    <!-- Navegación -->
+    <string name="nav_inicio">Ana Sayfa</string>
+    <string name="nav_perfil">Profil</string>
+    <string name="nav_configuracion">Ayarlar</string>
+
+    <!-- Landing -->
+    <string name="landing_logo">HolaSehir logosu</string>
+    <string name="landing_registrarse">Kaydol</string>
+
+    <!-- Registro -->
+    <string name="registro_titulo">Kaydol!</string>
+    <string name="registro_nombre">Ad</string>
+    <string name="registro_correo">E-posta</string>
+    <string name="registro_clave">Şifre</string>
+    <string name="registro_terminos">Şartları ve koşulları kabul ediyorum</string>
+    <string name="registro_crear_cuenta">Hesap oluştur</string>
+    <string name="error_campo_obligatorio">Zorunlu alan</string>
+    <string name="error_correo_invalido">Geçersiz e-posta</string>
+    <string name="error_clave_corta">En az 5 karakter olmalıdır</string>
+
+    <!-- Home -->
+    <string name="home_iniciar">Başla</string>
+    <string name="home_proximamente">Yakında</string>
+    <string name="nivel1_home">Seviye 1: Nesneler</string>
+    <string name="nivel2_home">Seviye 2: Hayvanlar</string>
+    <string name="nivel3_home">Seviye 3: Yemekler (yakında)</string>
+
+    <!-- Tutorial (en turco se practica español) -->
+    <string name="nivel1_tutorial">Seviye 1: İspanyolca Nesneler</string>
+    <string name="nivel2_tutorial">Seviye 2: İspanyolca Hayvanlar</string>
+    <string name="tutorial_progreso">Etkinlik %1$d / %2$d</string>
+    <string name="tutorial_pregunta">\'%1$s\' İspanyolca nasıl yazılır?</string>
+    <string name="tutorial_imagen">Görsel: %1$s</string>
+    <string name="tutorial_escribe">Kelimeyi yaz</string>
+    <string name="tutorial_comprobar">Kontrol et</string>
+    <string name="tutorial_siguiente">Sonraki</string>
+    <string name="tutorial_reiniciar">Yeniden başla</string>
+    <string name="tutorial_correcto">Çok iyi, böyle devam!</string>
+    <string name="tutorial_completado">Bu seviyeyi tamamladın!</string>
+    <string name="tutorial_incorrecto">Denemeye devam et, yapabilirsin!</string>
+    <string name="tutorial_ayuda">Yardım (%1$d)</string>
+    <string name="tutorial_pista">İpucu: \'%1$s\' İspanyolca \"%2$s\"</string>
+    <string name="tutorial_error_ayuda">Yardım alınamadı. Bağlantını kontrol edip tekrar dene.</string>
+
+    <!-- Perfil -->
+    <string name="perfil_titulo">Profilim</string>
+    <string name="perfil_nombre">Ad:</string>
+    <string name="perfil_correo">E-posta:</string>
+    <string name="perfil_no_registrado">Kayıtlı değil</string>
+    <string name="perfil_cerrar_sesion">Çıkış yap</string>
+    <string name="perfil_sin_datos">Kayıtlı kullanıcı verisi yok, lütfen kaydolun.</string>
+    <string name="perfil_ir_registro">Kayıt ekranına git</string>
+
+    <!-- Configuración -->
+    <string name="settings_titulo">Ayarlar ekranı</string>
+    <string name="settings_volver_inicio">Ana sayfaya dön</string>
+    <string name="settings_ir_perfil">Profile git</string>
+</resources>

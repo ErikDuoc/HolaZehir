@@ -1,5 +1,7 @@
 package com.duoc.holazehir.model
 
+import androidx.annotation.StringRes
+
 // Modelo principal que representa el estado del formulario del usuario
 data class UsuarioUiState(
     val nombre: String = "",
@@ -10,8 +12,9 @@ data class UsuarioUiState(
 )
 
 // Modelo que almacena posibles errores individuales del formulario
+// (IDs de recursos de texto, para que se muestren en el idioma de la app)
 data class UsuarioErrores(
-    val nombre: String? = null,
-    val correo: String? = null,
-    val clave: String? = null
+    @StringRes val nombre: Int? = null,
+    @StringRes val correo: Int? = null,
+    @StringRes val clave: Int? = null
 )

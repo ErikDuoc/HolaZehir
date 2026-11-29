@@ -1,9 +1,11 @@
 package com.duoc.holazehir.viewmodel
 
+import com.duoc.holazehir.R
 import com.duoc.holazehir.data.remote.ResponseData
 import com.duoc.holazehir.data.remote.TraduccionApi
 import com.duoc.holazehir.data.remote.TraduccionResponse
 import com.duoc.holazehir.model.Actividad
+import com.duoc.holazehir.utils.Idioma
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestDispatcher
@@ -61,20 +63,23 @@ class TutorialViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val actividadesPrueba = listOf(
-        Actividad(objeto = "Auto", respuesta = "araba", imagenRes = 0, consultaAyuda = "el auto"),
-        Actividad(objeto = "Perro", respuesta = "köpek", imagenRes = 0, consultaAyuda = "el perro"),
-        Actividad(objeto = "Libro", respuesta = "kitap", imagenRes = 0, consultaAyuda = "el libro")
+        Actividad(palabraEs = "Auto", palabraTr = "araba", imagenRes = 0, consultaEs = "el auto", sinonimosEs = listOf("coche")),
+        Actividad(palabraEs = "Perro", palabraTr = "köpek", imagenRes = 0, consultaEs = "el perro"),
+        Actividad(palabraEs = "Libro", palabraTr = "kitap", imagenRes = 0, consultaEs = "el libro")
     )
 
+    // El idioma se pasa explícito para no depender de AppCompatDelegate en la JVM
     private fun crearViewModel(
-        titulo: String = "Nivel de Prueba",
+        titulo: Int = R.string.nivel1_tutorial,
         actividades: List<Actividad> = actividadesPrueba,
-        api: TraduccionApi = FakeTraduccionApi()
+        api: TraduccionApi = FakeTraduccionApi(),
+        idioma: Idioma = Idioma.ES
     ): TutorialViewModel {
         return TutorialViewModel(
             titulo = titulo,
             actividades = actividades,
-            api = api
+            api = api,
+            idioma = { idioma }
         )
     }
 
@@ -83,10 +88,10 @@ class TutorialViewModelTest {
         val vm = crearViewModel()
         val estado = vm.estado.value
 
-        assertEquals("Nivel de Prueba", estado.titulo)
+        assertEquals(R.string.nivel1_tutorial, estado.titulo)
         assertEquals(3, estado.actividades.size)
         assertEquals(0, estado.indiceActual)
-        assertEquals("Auto", estado.actividadActual.objeto)
+        assertEquals("Auto", estado.actividadActual.palabraEs)
         assertEquals("", estado.palabra)
         assertNull(estado.mensajeFeedback)
         assertNull(estado.esCorrecto)
@@ -121,7 +126,7 @@ class TutorialViewModelTest {
 
         val estado = vm.estado.value
         assertEquals(true, estado.esCorrecto)
-        assertEquals("¡Muy bien, sigue así!", estado.mensajeFeedback)
+        assertEquals(R.string.tutorial_correcto, estado.mensajeFeedback)
         assertFalse(estado.completado)
     }
 
@@ -133,7 +138,7 @@ class TutorialViewModelTest {
 
         val estado = vm.estado.value
         assertEquals(false, estado.esCorrecto)
-        assertEquals("Sigue intentando, ¡tú puedes!", estado.mensajeFeedback)
+        assertEquals(R.string.tutorial_incorrecto, estado.mensajeFeedback)
         assertFalse(estado.completado)
     }
 
@@ -149,7 +154,7 @@ class TutorialViewModelTest {
         val vm2 = crearViewModel()
         // Pasamos a la actividad 1 ("Perro" -> "köpek")
         vm2.siguiente()
-        assertEquals("Perro", vm2.estado.value.actividadActual.objeto)
+        assertEquals("Perro", vm2.estado.value.actividadActual.palabraEs)
 
         vm2.onPalabraChange("KOPEK")
         vm2.comprobar()
@@ -170,7 +175,7 @@ class TutorialViewModelTest {
 
         val estado = vm.estado.value
         assertEquals(true, estado.esCorrecto)
-        assertEquals("¡Completaste este nivel!", estado.mensajeFeedback)
+        assertEquals(R.string.tutorial_completado, estado.mensajeFeedback)
         assertTrue(estado.completado)
     }
 
@@ -186,7 +191,7 @@ class TutorialViewModelTest {
 
         val estado = vm.estado.value
         assertEquals(1, estado.indiceActual)
-        assertEquals("Perro", estado.actividadActual.objeto)
+        assertEquals("Perro", estado.actividadActual.palabraEs)
         assertEquals("", estado.palabra)
         assertNull(estado.mensajeFeedback)
         assertNull(estado.esCorrecto)
@@ -243,7 +248,7 @@ class TutorialViewModelTest {
         assertNull(estado.pista)
         assertEquals(2, estado.comodines) // No debe gastar comodín si falla
         assertFalse(estado.cargandoAyuda)
-        assertEquals("No se pudo obtener la ayuda. Revisa tu conexión e inténtalo de nuevo.", estado.errorAyuda)
+        assertEquals(R.string.tutorial_error_ayuda, estado.errorAyuda)
     }
 
     @Test
@@ -303,6 +308,36 @@ class TutorialViewModelTest {
         assertNull(estado.pista) // La pista de la actividad anterior se descartó
         assertEquals(2, estado.comodines) // No se descuenta el comodín
         assertFalse(estado.cargandoAyuda)
+    }
+
+    @Test
+    fun testEnTurcoSeRespondeEnEspanolConSinonimosYTildes() {
+        // "Araba" se responde "auto" o su sinónimo "coche"; "araba" ya no es correcta
+        for ((palabra, esperado) in listOf("auto" to true, "COCHE" to true, "áuto" to true, "araba" to false)) {
+            val vm = crearViewModel(idioma = Idioma.TR)
+            vm.onPalabraChange(palabra)
+            vm.comprobar()
+            assertEquals("palabra '$palabra'", esperado, vm.estado.value.esCorrecto)
+        }
+    }
+
+    @Test
+    fun testPedirAyudaEnTurcoConsultaTurcoAEspanol(): Unit = runTest {
+        val fakeApi = FakeTraduccionApi().apply {
+            respuestaSimulada = TraduccionResponse(
+                responseData = ResponseData(translatedText = "un coche"),
+                responseStatus = "200",
+                quotaFinished = false
+            )
+        }
+        val vm = crearViewModel(api = fakeApi, idioma = Idioma.TR)
+
+        vm.pedirAyuda()
+
+        assertEquals("bir araba", fakeApi.ultimoTexto)
+        assertEquals("tr|es", fakeApi.ultimosIdiomas)
+        assertEquals("coche", vm.estado.value.pista) // sin el artículo "un"
+        assertEquals(1, vm.estado.value.comodines)
     }
 
     @Test

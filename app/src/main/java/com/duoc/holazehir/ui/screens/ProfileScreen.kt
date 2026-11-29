@@ -8,11 +8,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.duoc.holazehir.R
 import com.duoc.holazehir.data.UserData
 import com.duoc.holazehir.navigation.Screen
 import com.duoc.holazehir.ui.components.AppNavigationBar
@@ -55,12 +57,12 @@ fun ProfileScreenContent(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Mi Perfil") },
+                title = { Text(stringResource(R.string.perfil_titulo)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Volver"
+                            contentDescription = stringResource(R.string.volver)
                         )
                     }
                 },
@@ -102,12 +104,12 @@ fun ProfileScreenContent(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         Text(
-                            text = "Nombre:",
+                            text = stringResource(R.string.perfil_nombre),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = userData.nombre ?: "No registrado",
+                            text = userData.nombre ?: stringResource(R.string.perfil_no_registrado),
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -115,12 +117,12 @@ fun ProfileScreenContent(
                         HorizontalDivider()
 
                         Text(
-                            text = "Correo electrónico:",
+                            text = stringResource(R.string.perfil_correo),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = userData.correo ?: "No registrado",
+                            text = userData.correo ?: stringResource(R.string.perfil_no_registrado),
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.SemiBold
                         )
@@ -139,14 +141,14 @@ fun ProfileScreenContent(
                     contentPadding = PaddingValues(vertical = 16.dp)
                 ) {
                     Text(
-                        text = "Cerrar sesión",
+                        text = stringResource(R.string.perfil_cerrar_sesion),
                         style = MaterialTheme.typography.labelLarge,
                         fontSize = 16.sp
                     )
                 }
             } else {
                 Text(
-                    text = "No hay datos de usuario guardados, por favor regístrese.",
+                    text = stringResource(R.string.perfil_sin_datos),
                     style = MaterialTheme.typography.bodyLarge
                 )
                 Spacer(modifier = Modifier.height(16.dp))
@@ -154,7 +156,7 @@ fun ProfileScreenContent(
                     onClick = onNavigateToRegistro,
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text(text = "Ir a Registro")
+                    Text(text = stringResource(R.string.perfil_ir_registro))
                 }
             }
         }

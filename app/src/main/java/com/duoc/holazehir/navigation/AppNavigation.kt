@@ -18,7 +18,9 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.duoc.holazehir.R
 import com.duoc.holazehir.model.actividadesAnimales
+import com.duoc.holazehir.utils.IdiomaApp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -46,7 +48,7 @@ fun AppNavigation() {
             factory = viewModelFactory {
                 initializer {
                     TutorialViewModel(
-                        titulo = "Nivel 2: Animales en Turco",
+                        titulo = R.string.nivel2_tutorial,
                         actividades = actividadesAnimales
                     )
                 }
@@ -126,7 +128,16 @@ fun AppNavigation() {
                     }
                 ) {
                     composable(route = Screen.Landing.route) {
-                        LandingScreen(navController = navController, viewModel = viewModel)
+                        LandingScreen(
+                            navController = navController,
+                            viewModel = viewModel,
+                            onIdiomaSeleccionado = { idioma ->
+                                // Los tutoriales empiezan de cero en el nuevo idioma
+                                tutorialViewModel.reiniciar()
+                                tutorialAnimalesViewModel.reiniciar()
+                                IdiomaApp.cambiar(idioma)
+                            }
+                        )
                     }
                     composable(route = Screen.Home.route) {
                         HomeScreen(navController = navController, viewModel = viewModel)
