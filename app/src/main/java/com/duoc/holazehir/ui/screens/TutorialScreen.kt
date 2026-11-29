@@ -19,8 +19,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.style.TextAlign
 import androidx.navigation.NavHostController
-import com.duoc.holazehir.R
 import com.duoc.holazehir.model.TutorialUiState
 import com.duoc.holazehir.ui.theme.MiAppTheme
 import com.duoc.holazehir.utils.VibrationUtils
@@ -41,6 +41,8 @@ fun TutorialScreen(
         estado = estado,
         onPalabraChange = { tutorialViewModel.onPalabraChange(it) },
         onComprobar = { tutorialViewModel.comprobar() },
+        onSiguiente = { tutorialViewModel.siguiente() },
+        onReiniciar = { tutorialViewModel.reiniciar() },
         onBackClick = { viewModel.navigateBack() }
     )
 }
@@ -51,9 +53,12 @@ fun TutorialScreenContent(
     estado: TutorialUiState,
     onPalabraChange: (String) -> Unit,
     onComprobar: () -> Unit,
+    onSiguiente: () -> Unit,
+    onReiniciar: () -> Unit,
     onBackClick: () -> Unit
 ) {
     val context = LocalContext.current
+    val actividad = estado.actividadActual
 
 
     // Efecto para la vibración háptica
@@ -96,18 +101,27 @@ fun TutorialScreenContent(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
-
             Text(
-                text = "¿Cómo se dice 'Auto' en turco?",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
+                text = "Actividad ${estado.indiceActual + 1} de ${estado.actividades.size}",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            LinearProgressIndicator(
+                progress = { (estado.indiceActual + 1f) / estado.actividades.size },
+                modifier = Modifier.fillMaxWidth()
             )
 
+            Text(
+                text = "¿Cómo se escribe '${actividad.objeto}' en turco?",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            )
 
-            // Imagen del auto devuelta a la vista
+            // Imagen del objeto
             Image(
-                painter = painterResource(id = R.drawable.auto),
-                contentDescription = "Imagen de un auto",
+                painter = painterResource(id = actividad.imagenRes),
+                contentDescription = "Imagen de: ${actividad.objeto}",
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(180.dp),
@@ -120,17 +134,36 @@ fun TutorialScreenContent(
                 onValueChange = onPalabraChange,
                 label = { Text("Escribe la palabra") },
                 singleLine = true,
+                enabled = estado.esCorrecto != true,
                 modifier = Modifier.fillMaxWidth()
             )
 
 
+            val (textoBoton, accionBoton) = when {
+                estado.completado -> "Reiniciar" to onReiniciar
+                estado.esCorrecto == true -> "Siguiente" to onSiguiente
+                else -> "Comprobar" to onComprobar
+            }
+            // Verde en "Siguiente" (avanza), azul en "Reiniciar" (vuelve al inicio)
+            val coloresBoton = when {
+                estado.completado -> ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF1565C0),
+                    contentColor = Color.White
+                )
+                estado.esCorrecto == true -> ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF2E7D32),
+                    contentColor = Color.White
+                )
+                else -> ButtonDefaults.buttonColors()
+            }
             Button(
-                onClick = onComprobar,
+                onClick = accionBoton,
                 modifier = Modifier.fillMaxWidth(),
+                colors = coloresBoton,
                 shape = RoundedCornerShape(12.dp),
                 contentPadding = PaddingValues(vertical = 20.dp)
             ) {
-                Text(text = "Comprobar", fontSize = 18.sp)
+                Text(text = textoBoton, fontSize = 18.sp)
             }
 
 
@@ -158,6 +191,8 @@ fun TutorialScreenPreview() {
             estado = TutorialUiState(palabra = "araba"),
             onPalabraChange = {},
             onComprobar = {},
+            onSiguiente = {},
+            onReiniciar = {},
             onBackClick = {}
         )
     }

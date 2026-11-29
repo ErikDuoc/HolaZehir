@@ -24,11 +24,16 @@ class TutorialViewModel : ViewModel() {
     fun comprobar() {
         val estadoActual = _estado.value
         val palabraIngresada = estadoActual.palabra.trim()
+        val respuesta = estadoActual.actividadActual.respuesta
 
-        if (palabraIngresada.equals("araba", ignoreCase = true)) {
+        if (palabraIngresada.equals(respuesta, ignoreCase = true)) {
             _estado.update {
                 it.copy(
-                    mensajeFeedback = "¡Muy bien, sigue así!",
+                    mensajeFeedback = if (it.esUltimaActividad) {
+                        "¡Completaste el nivel 1!"
+                    } else {
+                        "¡Muy bien, sigue así!"
+                    },
                     esCorrecto = true
                 )
             }
@@ -40,5 +45,21 @@ class TutorialViewModel : ViewModel() {
                 )
             }
         }
+    }
+
+    fun siguiente() {
+        _estado.update {
+            if (it.esUltimaActividad) it
+            else it.copy(
+                indiceActual = it.indiceActual + 1,
+                palabra = "",
+                mensajeFeedback = null,
+                esCorrecto = null
+            )
+        }
+    }
+
+    fun reiniciar() {
+        _estado.value = TutorialUiState()
     }
 }
